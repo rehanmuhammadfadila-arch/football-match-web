@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Football Match Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">⚽</span><span>FOOTBALL<span class="brand-light"> ANALYZER</span><small>MATCH INTELLIGENCE CENTER</small></span></a>
+    <span class="status"><i></i> WEB EDITION</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">FOOTBALL DATA PLATFORM</p><h1>Match Center</h1><p class="sub">Jelajahi jadwal, performa, statistik, dan data pertandingan sepak bola.</p></div>
+      <div class="hero-ball">⚽</div>
+    </section>
+
+    <section class="panel setup">
+      <div class="panel-heading"><div><p class="eyebrow">KONEKSI DATA</p><h2>Pengaturan API</h2></div><span class="pill">API-FOOTBALL</span></div>
+      <p class="muted">Masukkan API key milikmu untuk mengambil data pertandingan langsung dari penyedia API.</p>
+      <div class="form-grid">
+        <label class="field grow">API key
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Tempel API key di sini">
+        </label>
+        <button id="toggleKey" class="btn btn-ghost" type="button">Tampilkan</button>
+        <button id="saveKey" class="btn btn-primary" type="button">Gunakan API key</button>
+      </div>
+      <p class="tiny">Kunci hanya disimpan sementara di memori tab ini dan tidak ditulis ke repository. Pada hosting statis, permintaan API dapat memperlihatkan key di browser/network. Untuk aplikasi publik, gunakan backend/proxy yang aman.</p>
+      <div id="apiMessage" class="message" role="status">Belum terhubung. Kamu tetap bisa mencoba mode demo.</div>
+    </section>
+
+    <nav class="tabs" aria-label="Menu utama">
+      <button class="tab active" data-view="matches">Pertandingan</button>
+      <button class="tab" data-view="analysis">Analisis</button>
+      <button class="tab" data-view="standings">Klasemen</button>
+    </nav>
+
+    <section id="view-matches" class="view">
+      <div class="section-title"><div><p class="eyebrow">FIXTURES</p><h2>Jadwal & hasil</h2></div><button id="loadMatches" class="btn btn-primary">Muat pertandingan</button></div>
+      <div class="filters panel">
+        <label class="field">Tanggal<input id="matchDate" type="date"></label>
+        <label class="field">Liga ID <input id="leagueId" type="number" placeholder="Contoh: 39"></label>
+        <label class="field">Musim <input id="season" type="number" value="2026"></label>
+      </div>
+      <div id="matchesList" class="match-list">
+        <div class="empty-state"><span>⚽</span><h3>Belum ada data pertandingan</h3><p>Hubungkan API atau gunakan mode demo.</p><button id="demoMatches" class="btn btn-outline">Tampilkan contoh</button></div>
+      </div>
+    </section>
+
+    <section id="view-analysis" class="view hidden">
+      <div class="section-title"><div><p class="eyebrow">MATCH INSIGHT</p><h2>Analisis pertandingan</h2></div></div>
+      <div class="panel">
+        <p class="muted">Pilih pertandingan dari tab Pertandingan, atau masukkan dua nama tim untuk membuat ringkasan berbasis data yang kamu masukkan.</p>
+        <div class="form-grid">
+          <label class="field">Tim kandang<input id="homeTeam" placeholder="Contoh: Arsenal"></label>
+          <label class="field">Tim tandang<input id="awayTeam" placeholder="Contoh: Liverpool"></label>
+          <button id="runAnalysis" class="btn btn-primary">Analisis</button>
+        </div>
+      </div>
+      <div id="analysisResult" class="analysis-grid">
+        <div class="panel empty-analysis">Hasil analisis akan tampil di sini.</div>
+      </div>
+    </section>
+
+    <section id="view-standings" class="view hidden">
+      <div class="section-title"><div><p class="eyebrow">LEAGUE TABLE</p><h2>Klasemen liga</h2></div><button id="loadStandings" class="btn btn-primary">Muat klasemen</button></div>
+      <div class="panel filters">
+        <label class="field">Liga ID<input id="standingLeague" type="number" placeholder="Contoh: 39"></label>
+        <label class="field">Musim<input id="standingSeason" type="number" value="2026"></label>
+      </div>
+      <div id="standingsTable" class="panel table-wrap"><p class="muted">Masukkan ID liga dan musim, lalu tekan Muat klasemen.</p></div>
+    </section>
+    <footer>Football Match Analyzer · Data bergantung pada cakupan dan paket API penyedia. Analisis statistik bukan jaminan hasil pertandingan.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
